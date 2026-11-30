@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: ong-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build: .
+    container_name: ong-app
+    depends_on:
+      - mongo
+    stdin_open: true
+    tty: true
+    environment:
+      MONGODB_URI: "mongodb://mongo:27017"
+
+volumes:
+  mongo_data:
